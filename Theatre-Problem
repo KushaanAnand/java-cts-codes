@@ -1,0 +1,40 @@
+import java.io.*;
+import java.util.*;
+
+public class Solution {
+
+    public static void main(String[] args) {
+         Scanner s = new Scanner(System.in);
+         int n = s.nextInt();
+        char a = s.next().charAt(0);
+        char b = s.next().charAt(0);
+        char c = s.next().charAt(0);
+        s.close();
+        if (n < 5 || n > 40) {
+            System.out.println("Minimum of 5 and Maximum of 40 tickets");
+            return;
+        }
+        if (c != 'k' && c != 'q') {
+            System.out.println("Invalid Input");
+            return;
+        }
+        double baseCost;
+        if (c == 'k') {
+            baseCost = n * 75.0;
+        } else {
+            baseCost = n * 150.0;
+        }
+        double totalCost = baseCost;
+        if (n > 20) {
+            totalCost = totalCost*0.8;
+        }
+        if (b == 'y') {
+            totalCost = totalCost* 0.98;
+        }
+        if (a == 'y') {
+            totalCost += n * 50.0;
+        }
+
+            System.out.printf("Ticket cost:%.2f%n", totalCost);
+    }
+}
